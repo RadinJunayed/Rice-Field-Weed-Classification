@@ -46,7 +46,7 @@ The dataset folder names are expected to be class subdirectories, compatible wit
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/<YOUR-USERNAME>/rice-field-weed-classification.git
+git clone https://github.com/RadinJunayed/rice-field-weed-classification.git
 cd rice-field-weed-classification
 ```
 

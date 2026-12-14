@@ -1,0 +1,4 @@
+cff-version: 1.2.0
+message: "If you use the dataset, please cite the original Mendeley Data record listed in README.md."
+title: "Rice Field Weed Classification"
+type: software

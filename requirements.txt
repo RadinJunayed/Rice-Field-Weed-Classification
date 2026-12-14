@@ -1,0 +1,19 @@
+# Core notebook dependencies
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn
+Pillow
+tqdm
+jupyter
+ipykernel
+
+# Deep learning
+torch
+torchvision
+
+# Explainable AI
+grad-cam
+lime
+scikit-image

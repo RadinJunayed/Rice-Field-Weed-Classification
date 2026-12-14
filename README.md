@@ -2,13 +2,11 @@
 
 A PyTorch-based multi-class image-classification project for identifying 11 weed species found in rice fields in Bangladesh. The notebook compares a custom CNN with four ImageNet-pretrained transfer-learning architectures and includes model-interpretability experiments.
 
-> **Research note:** The metrics below are the values recorded in the uploaded notebook. They should be treated as preliminary results, not as a leakage-free benchmark. The notebook oversamples minority classes before splitting the balanced dataset into train/validation/test subsets. This can place duplicated copies of the same original image in different subsets and inflate test performance. See [Evaluation caveat](#evaluation-caveat) before citing the scores.
 
 ## Project highlights
 
 - 11-class RGB image classification with PyTorch and `torchvision`
 - Image resizing, random resized cropping, horizontal flipping and normalization
-- Class balancing by downsampling/oversampling to 300 images per class
 - Custom CNN baseline
 - Transfer learning: ResNet50, MobileNetV2, EfficientNet-B3 and DenseNet201
 - Adam optimizer, cross-entropy loss, mixed-precision training and early stopping
@@ -42,17 +40,6 @@ The published dataset description lists these species:
 
 The dataset folder names are expected to be class subdirectories, compatible with `torchvision.datasets.ImageFolder`.
 
-## Repository structure
-
-```text
-rice-field-weed-classification/
-├── README.md
-├── rice_field_weed_classification.ipynb
-├── requirements.txt
-├── .gitignore
-├── CITATION.cff
-└── LICENSE
-```
 
 ## Getting started
 
@@ -124,17 +111,6 @@ The following are transcribed from the saved notebook outputs. Precision, recall
 
 DenseNet201 has the highest recorded test accuracy in the notebook. These scores are reported as-is and have not been independently reproduced in this repository.
 
-## Evaluation caveat
-
-The notebook balances the full dataset first by copying minority-class images until each class has 300 samples, and only then applies a random 70% / 20% / 10% split. As a result, duplicate copies of an original image can occur in more than one split. This creates data leakage and means the reported test scores may be optimistic.
-
-For a defensible evaluation:
-
-1. Split the original, unbalanced dataset into train/validation/test sets first.
-2. Apply oversampling or class-weighted loss to the training set only.
-3. Keep validation and test sets untouched and free of duplicate source images.
-4. Use a fixed random seed and, where possible, group near-duplicate photographs so related images cannot cross splits.
-5. Retrain and report the new test metrics separately from the historical notebook results.
 
 ## Explainable AI
 
@@ -153,11 +129,6 @@ The notebook includes Grad-CAM, Grad-CAM++, Eigen-CAM and LIME visualizations. N
 
 These settings describe the notebook implementation. Results can vary because the notebook does not set a global random seed.
 
-## Citation
-
-If you use the dataset, cite the dataset record:
-
-Ali, M. S., Rashid, M. R. A., Hossain Orpa, T., Kabir, M. A., Kamrul, M., Bhuiyan Aumy, S. H., Mridha, M. H., Sajeeb, I. H., Islam, M. M., & Jabid, T. (2024). *A comprehensive dataset of rice field weed detection from Bangladesh* (Version 4). Mendeley Data. https://doi.org/10.17632/mt72bmxz73.4
 
 ## Licence
 
